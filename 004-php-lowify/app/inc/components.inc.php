@@ -44,5 +44,13 @@ function renderTopSongs(array $songsData): string {
 
 
 function renderAlbums(array $albumsData): string {
+    $name = htmlspecialchars($albumsData["name"] ?? "");
+    $cover = htmlspecialchars($albumsData["cover"] ?? "");
+    $sortie = htmlspecialchars($albumsData["release_date"] ?? "");
 
+    return <<<HTML
+        <p>$name</p>
+        <img src="$cover">
+        <p>$sortie</p>
+    HTML;
 }
