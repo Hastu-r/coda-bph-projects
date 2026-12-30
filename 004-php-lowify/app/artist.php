@@ -18,13 +18,13 @@ try {
 
 $artistId = validateIntInput($_GET["id"]);
 
-$artists = [];
+$artist = [];
 try {
-    $artists = $db->executeQuery(<<<SQL
+    $artist = $db->executeQuery(<<<SQL
         SELECT *
         FROM artist
         WHERE id = :id
-    SQL, ['id' => $artistID]);
+    SQL, ['id' => $artistId]);
 } catch (PDOException $e) {
     handleError("Erreur lors de la récupération des artistes");
 }
@@ -43,7 +43,7 @@ try {
             WHERE song.artist_id = :id
         ORDER BY song.note DESC
         LIMIT 5
-    SQL, ['id' => $artistID]);
+    SQL, ['id' => $artistId]);
 } catch (PDOException $e) {
     handleError("Erreur lors de la récupération des artistes");
 }
@@ -60,7 +60,7 @@ try {
     handleError("Erreur lors de la récupération des artistes");
 }
 
-// Je pense ça marche pas je sais plus à quoi ressemble $artist
+// Revoir à partir de là
 $ficheArtist = "";
 $ficheArtist .= renderArtistInfos($artist);
 

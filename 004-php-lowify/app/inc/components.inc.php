@@ -10,6 +10,7 @@ function renderArtistCard(array $artistData): string {
     HTML;
 }
 
+// Revoir à partir de là
 function renderArtistInfos(array $artistData): string {
     $name = $artistData["name"];
     $cover = $artistData["cover"];

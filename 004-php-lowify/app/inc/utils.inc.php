@@ -14,25 +14,25 @@ function validateIntInput(mixed $input): nullint {
         null;
 }
 
-function troncateNumber(string $test): string {
-    if (strlen($test) > 6 ) {
-        $test = substr($test, 0, -6);
-        $test = substr_replace($test, ".", -1, 0);
-        $test .=  "M";
-        return $test;
+function troncateNumber(string $nbAudits): string {
+    $nbAudits = (float) $nbAudits;
+    if ($nbAudits > 1000000) {
+        $nbAudits = $nbAudits / 1000000;
+        return $nbAudits === int ?
+            (string) $nbAudits . "M":
+            (string) round($nbAudits, 1) . "M";
     }
-    if (strlen($test) > 3) {
-        $test = strrev($test);
-        $test = substr($test, 3);
-        $test = strrev($test);
-        $test .= "k";
-        return $test;
+    if ($nbAudits > 1000) {
+        $nbAudits = $nbAudits / 1000000;
+        return $nbAudits === int ?
+            (string) $nbAudits . "k":
+            (string) round($nbAudits, 1) . "k";
     }
-    return $test;
+    return (string) $nbAudits;
 }
 
 function formatDuration(int $seconds): string {
-    $minutes = intdiv($second, 60);
+    $minutes = intdiv($seconds, 60);
     $rest = $seconds % 60;
     return sprintf('%02d:%02d', $minutes, $rest);
 }
