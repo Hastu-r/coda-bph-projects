@@ -40,3 +40,8 @@ function renderTopSongs(array $songsData): string {
         <p>$duree</p>
     HTML;
 }
+
+
+function renderAlbums(array $albumsData): string {
+    
+}

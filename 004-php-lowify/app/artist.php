@@ -63,10 +63,22 @@ try {
 $ficheArtist = "";
 $ficheArtist .= renderArtistInfos($artist);
 
+$ficheSongs = "";
+$ficheSongs .= renderTopSongs($songs);
+
+$ficheAlbums = "";
+$ficheAlbums .= renderAlbums($albums);
+
 $html = <<<HTML
 <h1>Artiste</h1>
     <section>
         $ficheArtist
+    </section>
+    <section>
+        $ficheSongs
+    </section>
+    <section>
+        $ficheAlbums
     </section>
 HTML;
 
