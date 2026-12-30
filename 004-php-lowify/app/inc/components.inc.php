@@ -3,12 +3,13 @@
 require_once "inc/utils.inc.php";
 
 function renderArtistCard(array $artistData): string {
-    $name = $artistData["name"];
-    $cover = $artistData["cover"];
+    $name = htmlspecialchars($artistData["name"] ?? "");
+    $cover = htmlspecialchars($artistData["cover"] ?? "");
+    $id = htmlspecialchars($artistData["id"] ?? "");
 
     return <<<HTML
         <img src="$cover" alt="cover">
-        <p>$name</p>
+        <a href="artist.php?id=$id">$name</a>
     HTML;
 }
 

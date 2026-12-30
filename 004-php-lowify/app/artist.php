@@ -70,7 +70,7 @@ foreach ($songs as $song) {
 
 $ficheAlbums = "";
 foreach ($albums as $album) {
-    $ficheAlbums .= renderAlbums($albums);
+    $ficheAlbums .= renderAlbums($album);
 }
 
 $html = <<<HTML
