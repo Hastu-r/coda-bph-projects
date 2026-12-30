@@ -5,7 +5,7 @@ function handleError(string $message): void {
     exit;
 }
 
-function validateIntInput(mixed $input): nullint {
+function validateIntInput(mixed $input): ?int {
     $sanitized = htmlspecialchars($input ?? "");
     $validateInt = filter_var($sanitized, FILTER_VALIDATE_INT);
 
