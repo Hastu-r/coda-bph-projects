@@ -48,6 +48,7 @@ function renderAlbums(array $albumsData): string {
     $name = htmlspecialchars($albumsData["name"] ?? "");
     $cover = htmlspecialchars($albumsData["cover"] ?? "");
     $sortie = htmlspecialchars($albumsData["release_date"] ?? "");
+    $sortie = substr($sortie, 0, 4);
 
     return <<<HTML
         <p>$name</p>
