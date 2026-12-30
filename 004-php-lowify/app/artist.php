@@ -64,10 +64,14 @@ $ficheArtist = "";
 $ficheArtist .= renderArtistInfos($artist);
 
 $ficheSongs = "";
-$ficheSongs .= renderTopSongs($songs);
+foreach ($songs as $song) {
+    $ficheSongs .= renderTopSongs($song);
+}
 
 $ficheAlbums = "";
-$ficheAlbums .= renderAlbums($albums);
+foreach ($albums as $album) {
+    $ficheAlbums .= renderAlbums($albums);
+}
 
 $html = <<<HTML
 <h1>Artiste</h1>

@@ -28,10 +28,11 @@ function renderArtistInfos(array $artistData): string {
 }
 
 function renderTopSongs(array $songsData): string {
-    $name = $songsData["name"];
-    $cover = $songsData["cover"];
-    $note = $songsData["note"];
-    $duree = $songsData["duration"];
+    $name = htmlspecialchars($songsData["name"] ?? "");
+    $cover = htmlspecialchars($songsData["cover"] ?? "");
+    $note = htmlspecialchars($songsData["note"] ?? "");
+    $duree = htmlspecialchars($songsData["duration"] ?? "");
+    $duree = formatDuration($duree);
 
     return <<<HTML
         <p>$name</p>
@@ -43,5 +44,5 @@ function renderTopSongs(array $songsData): string {
 
 
 function renderAlbums(array $albumsData): string {
-    
+
 }
