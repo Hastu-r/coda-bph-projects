@@ -16,15 +16,15 @@ function validateIntInput(mixed $input): nullint {
 
 function troncateNumber(string $nbAudits): string {
     $nbAudits = (float) $nbAudits;
-    if ($nbAudits > 1000000) {
+    if ($nbAudits >= 1000000) {
         $nbAudits = $nbAudits / 1000000;
-        return $nbAudits === int ?
+        return is_int($nbAudits) === true ?
             (string) $nbAudits . "M":
             (string) round($nbAudits, 1) . "M";
     }
-    if ($nbAudits > 1000) {
-        $nbAudits = $nbAudits / 1000000;
-        return $nbAudits === int ?
+    if ($nbAudits >= 1000) {
+        $nbAudits = $nbAudits / 1000;
+        return is_int($nbAudits) === true ?
             (string) $nbAudits . "k":
             (string) round($nbAudits, 1) . "k";
     }
