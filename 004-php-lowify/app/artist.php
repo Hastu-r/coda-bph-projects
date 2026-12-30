@@ -18,9 +18,9 @@ try {
 
 $artistId = validateIntInput($_GET["id"]);
 
-$artist = [];
+$artists = [];
 try {
-    $artist = $db->executeQuery(<<<SQL
+    $artists = $db->executeQuery(<<<SQL
         SELECT *
         FROM artist
         WHERE id = :id
@@ -29,7 +29,7 @@ try {
     handleError("Erreur lors de la récupération des artistes");
 }
 
-if (1 !== count($artist)) {
+if (1 !== count($artists)) {
     handleError('Artiste non trouvé');
 }
 
@@ -61,7 +61,9 @@ try {
 }
 
 $ficheArtist = "";
-$ficheArtist .= renderArtistInfos($artist);
+foreach ($artists as $artist) {
+    $ficheArtist .= renderArtistInfos($artist);
+}
 
 $ficheSongs = "";
 foreach ($songs as $song) {
