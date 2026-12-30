@@ -60,13 +60,14 @@ try {
     handleError("Erreur lors de la récupération des artistes");
 }
 
-// Revoir à partir de là
 $ficheArtist = "";
 $ficheArtist .= renderArtistInfos($artist);
 
 $html = <<<HTML
 <h1>Artiste</h1>
-$artist[4]
+    <section>
+        $ficheArtist
+    </section>
 HTML;
 
 echo new HTMLPage("Lowify - Artiste")

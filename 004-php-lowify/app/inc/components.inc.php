@@ -1,5 +1,7 @@
 <?php
 
+require_once "inc/utils.inc.php";
+
 function renderArtistCard(array $artistData): string {
     $name = $artistData["name"];
     $cover = $artistData["cover"];
@@ -10,12 +12,12 @@ function renderArtistCard(array $artistData): string {
     HTML;
 }
 
-// Revoir à partir de là
 function renderArtistInfos(array $artistData): string {
-    $name = $artistData["name"];
-    $cover = $artistData["cover"];
-    $bio = $artistData["biographie"];
-    $listeners = $artistData["monthy_listeners"];
+    $name = htmlspecialchars($artistData["name"] ?? "");
+    $cover = htmlspecialchars($artistData["cover"] ?? "");
+    $bio = htmlspecialchars($artistData["biography"] ?? "");
+    $listeners = htmlspecialchars($artistData["monthly_listeners"] ?? "");
+    $listeners = troncateNumber($listeners);
 
     return <<<HTML
         <img src="$cover">
@@ -25,7 +27,7 @@ function renderArtistInfos(array $artistData): string {
     HTML;
 }
 
-function renderSongs(array $songsData): string {
+function renderTopSongs(array $songsData): string {
     $name = $songsData["name"];
     $cover = $songsData["cover"];
     $note = $songsData["note"];
