@@ -1,7 +1,8 @@
 <?php
 
 function handleError(string $message): void {
-    echo $message ."\n";
+    $message = urlencode($message);
+    header("Location: error.php?message=$message");
     exit;
 }
 

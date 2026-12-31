@@ -18,6 +18,10 @@ try {
 
 $artistId = validateIntInput($_GET["id"]);
 
+if (is_null($artistId) === true) {
+    handleError('Artiste inconnu');
+}
+
 $artists = [];
 try {
     $artists = $db->executeQuery(<<<SQL
