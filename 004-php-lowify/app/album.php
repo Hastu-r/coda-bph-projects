@@ -35,3 +35,33 @@ try {
 if (1 !== count($albums)) {
     handleError("Album non trouvé");
 }
+
+$artists = [];
+try {
+    $artists = $db->executeQuery(<<<SQL
+    SELECT *
+    FROM artist
+    INNER JOIN album al 
+    ON al.artist_id = ar.id
+    WHERE al.id = :id
+    SQL, ["id" => $albumId]);
+} catch (PDOException $e) {
+    handleError("Erreur lors de la récupération des artistes");
+}
+
+$songs = [];
+try {
+    $songs = $db->executeQuery(<<<SQL
+    SELECT * 
+    FROM song so
+    INNER JOIN album al 
+    ON so.album_id = al.id
+    WHERE al.id = 1 
+    ORDER BY so.id
+    SQL, ["id" => $songs]);
+} catch (PDOException $e) {
+    handleError("Erreur lors de la récupérations des chansons");
+}
+
+// Possible d'optimiser les requêtes en réduisant le nombre et le champs
+// Puis affichage comme d'hab des infos, voir sur deezer comme inspi de quoi mettre exactement
