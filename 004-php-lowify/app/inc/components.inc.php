@@ -83,3 +83,7 @@ function renderAlbum(array $albumData): string {
         <p>$releaseDateAl</p>
     HTML;    
 }
+
+function renderTopTrading(array $topArtistsData): string {
+    
+}
