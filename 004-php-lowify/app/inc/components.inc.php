@@ -85,5 +85,28 @@ function renderAlbum(array $albumData): string {
 }
 
 function renderTopTrading(array $topArtistsData): string {
-    
+    $name = htmlspecialchars($topArtistsData["name"] ?? "");
+    $cover = htmlspecialchars($topArtistsData["cover"] ?? "");
+    $id = htmlspecialchars($topArtistsData["id"] ?? "");
+
+    return <<<HTML
+        <img src="$cover">
+        <a href="artist.php?id=$id">$name</a>
+    HTML;
+}
+
+function renderTopSorties(array $recentAlbums): string {
+    $name = htmlspecialchars($recentAlbums["name"] ?? "");
+    $cover = htmlspecialchars($recentAlbums["cover"] ?? "");
+    $id = htmlspecialchars($recentAlbums["id"] ?? "");
+
+    return <<<HTML
+        <img src="$cover"
+        <a href="album.php?id=$id">$name</a>
+    HTML;
+}
+
+// Affiche la même chose, un album donc 1 fonction
+function renderTopAlbums(array $topAlbums): string {
+
 }
