@@ -101,7 +101,7 @@ function renderTopSorties(array $recentAlbums): string {
     $id = htmlspecialchars($recentAlbums["id"] ?? "");
 
     return <<<HTML
-        <img src="$cover"
+        <img src="$cover">
         <a href="album.php?id=$id">$name</a>
     HTML;
 }
