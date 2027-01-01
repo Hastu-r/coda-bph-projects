@@ -43,7 +43,6 @@ function renderTopSongs(array $songsData): string {
     HTML;
 }
 
-
 function renderAlbums(array $albumsData): string {
     $name = htmlspecialchars($albumsData["name"] ?? "");
     $cover = htmlspecialchars($albumsData["cover"] ?? "");
@@ -55,4 +54,31 @@ function renderAlbums(array $albumsData): string {
         <img src="$cover">
         <p>$sortie</p>
     HTML;
+}
+
+function renderSongsAlbum(array $songsData): string {
+    $name = htmlspecialchars($songsData["name"] ?? "");
+    $duree = htmlspecialchars($songsData["duration"] ?? "");
+    $duree = formatDuration($duree);
+
+    return <<<HTML
+        <li>$name $duree</li>
+    HTML;
+}
+
+function renderAlbum(array $albumData): string {
+    $coverAr = htmlspecialchars($albumData["arCover"] ?? "");
+    $nameAr = htmlspecialchars($albumData["arName"] ?? "");
+    $nameAl = htmlspecialchars($albumData["alName"] ?? "");
+    $coverAl = htmlspecialchars($albumData["alCover"] ?? "");
+    $releaseDateAl = htmlspecialchars($albumData["alReleaseDate"] ?? "");
+    $releaseDateAl = substr($releaseDateAl, 0, 10);
+
+    return <<<HTML
+        <img src="$coverAl">
+        <p>$nameAl</p>
+        <img src="$coverAr">
+        <p>$nameAr</p>
+        <p>$releaseDateAl</p>
+    HTML;    
 }

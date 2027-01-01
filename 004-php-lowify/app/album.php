@@ -3,6 +3,7 @@
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
+require_once "inc/components.inc.php";
 
 $db = null;
 try {
@@ -41,7 +42,7 @@ if (1 !== count($albumsArtistes)) {
 $songs = [];
 try {
     $songs = $db->executeQuery(<<<SQL
-    SELECT so.name, so.duration 
+    SELECT so.name AS name, so.duration AS duration
     FROM song so
     INNER JOIN album al 
     ON so.album_id = al.id
@@ -51,3 +52,27 @@ try {
 } catch (PDOException $e) {
     handleError("Erreur lors de la récupérations des chansons");
 }
+
+$listeSongs = "";
+foreach ($songs as $song) {
+    $listeSongs .= renderSongsAlbum($song);
+}
+
+$ficheAlbum = "";
+foreach ($albumsArtistes as $album) {
+    $ficheAlbum .= renderAlbum($album);
+}
+
+$ficheAlbum .= <<<HTML
+    <ol>
+        $listeSongs
+    </ol>
+HTML;
+
+$html = <<<HTML
+    $ficheAlbum
+HTML;
+
+echo new HTMLPage("Lowify - Albums")
+    ->addContent($html)
+    ->render();
